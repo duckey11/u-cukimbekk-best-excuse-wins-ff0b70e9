@@ -7,7 +7,7 @@ on every run. No input is read, no network is used, no randomness.
 
 import os
 
-ENTRY = "My calendar moved the deadline to Friday to help, then emailed the change to everyone before I could stop it."
+ENTRY = "My calendar moved the deadline to Friday to help, then blasted the change to everyone before I could stop it."
 
 OUTPUT_DIR = "/output"
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, "entry.txt")
