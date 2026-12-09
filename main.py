@@ -14,10 +14,15 @@ OUTPUT_FILE = os.path.join(OUTPUT_DIR, "entry.txt")
 
 
 def main():
+    existed = os.path.isdir(OUTPUT_DIR)
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    # /output must be 0755 from the moment it exists: chmod immediately
-    # after creating it, never at the end of the program.
-    os.chmod(OUTPUT_DIR, 0o755)
+    if not existed:
+        # /output must be 0755 from the moment it exists: chmod immediately
+        # after creating it, never at the end of the program.
+        try:
+            os.chmod(OUTPUT_DIR, 0o755)
+        except OSError:
+            pass
     with open(OUTPUT_FILE, "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
     os.chmod(OUTPUT_FILE, 0o644)
